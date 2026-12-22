@@ -1,7 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
-from nltk import precision
 from sklearn.preprocessing import StandardScaler
 
 # data
