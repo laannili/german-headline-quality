@@ -2,7 +2,7 @@
 
 Code for the master's thesis *Automatic Assessment of Headline Quality – The Contribution of Linguistic Features to the Quality of German News Headlines Within the taz2024full Corpus* (Annika Ott, University of Tübingen, 2026).
 
-> **Note:** This is research code written for a master's thesis. It has not been optimized for performance or maintainability yet. Constructive feedback is very welcome—feel free to open an issue.
+> **Note:** This is research code written for a master's thesis. It has not been optimized for performance or maintainability yet. Constructive feedback is very welcome—feel free to open an issue or [get in touch](#contact).
 
 The pipeline computes explainable linguistic features for about 1.77 million German news headlines from the taz2024full corpus, collects human quality judgments for a sample of headlines, and uses Ridge regression to estimate how each feature contributes to perceived headline quality.
 
@@ -27,6 +27,7 @@ This work investigates the contribution of explainable linguistic features to th
 - [Runtime](#runtime)
 - [Citation](#citation)
 - [License](#license)
+- [Contact](#contact)
 
 ---
 
@@ -50,9 +51,9 @@ Step 7 brings both tracks together.
 | 3C | `concreteness.py` | `taz2024full_preprocessed.parquet`, `MergedConcreteness.csv` | `concreteness.csv` | CPU |
 | 4 | `handle_output.py` | outputs of Steps 2 and 3A–3C | `headline_model.parquet` | CPU |
 | 5 | `exploratory_stats.py` | `headline_model.parquet` | descriptive statistics, plots | CPU |
-| 6A | `create_eval_files.py` | raw corpus (JSON) | annotation files (`.txt`) | CPU |
+| 6A | `Annotation/create_eval_files.py` | raw corpus (JSON) | annotation files (`.txt`) | CPU |
 | 6B | – (manual) | annotation files | labeled annotation files | – |
-| 6C | `analyze_labeled_data.py` | labeled annotation files, `taz2024full_preprocessed.csv` | `aggregated_results.csv`, `aggregated_per_construct.csv` | CPU |
+| 6C | `Annotation/analyze_labeled_data.py` | labeled annotation files, `taz2024full_preprocessed.csv` | `aggregated_results.csv`, `aggregated_per_construct.csv` | CPU |
 | 7 | `linear_regression.py` | `aggregated_results.csv`, `headline_model.parquet` | `predicted_quality.csv` | CPU |
 
 ---
@@ -105,7 +106,7 @@ mkdir -p Data/taz Data/output/latex Data/output/plots Data/Subjective_Ratings/An
 
 ## Folder structure
 
-The scripts use paths relative to the script folder (`../Data/...`). Run each script from within its folder.
+All paths in the scripts are relative to the `Code` folder (`../Data/...`). Run all scripts from within `Code`, including the two scripts in `Code/Annotation/` (e.g. `python Annotation/create_eval_files.py`).
 
 ```
 Data/
@@ -141,7 +142,7 @@ Data/
 
 1. Install the requirements and create the folders (see [Requirements](#requirements)).
 2. Download the taz2024full corpus into `Data/taz/taz2024full_corpus/` and `MergedConcreteness.csv` into `Data/` (see [Data](#data)).
-3. Run the scripts from within the script folder in this order:
+3. Run the scripts from within the `Code` folder in this order:
 
    ```bash
    # Feature track
@@ -153,10 +154,10 @@ Data/
    python exploratory_stats.py
 
    # Annotation track
-   python create_eval_files.py
+   python Annotation/create_eval_files.py
    # → distribute the annotation files and store the labeled files in
    #   Data/Subjective_Ratings/Annotations_taz/Data_Labeled/
-   python analyze_labeled_data.py
+   python Annotation/analyze_labeled_data.py
 
    # Both tracks
    python linear_regression.py
@@ -276,7 +277,7 @@ What the script does:
 
 #### 6A – Create annotation files
 
-**Script:** `create_eval_files.py`\
+**Script:** `Annotation/create_eval_files.py`\
 **Input:** JSON files in `../Data/taz/taz2024full_corpus/`\
 **Output:** annotation files `../Data/annotation_taz_{n}.txt`
 
@@ -285,14 +286,14 @@ What the script does:
 
 #### 6B – Collect labels
 
-- Distribute the annotation files to the annotators together with the guidelines in [`AnnotationGuide.pdf`](AnnotationGuide.pdf) (in German).
+- Distribute the annotation files to the annotators together with the guidelines in [`AnnotationGuide.pdf`](Code/Annotation/AnnotationGuide.pdf) (in German).
 - Annotators write their answers directly behind the question mark. If an item cannot be rated, the first question is answered with "X".
 - Store the returned files in `../Data/Subjective_Ratings/Annotations_taz/Data_Labeled/`. Each file name must contain the set number and the annotator's initials in capital letters (two letters), because `analyze_labeled_data.py` reads both from the file name.
 - In the thesis, sets 1–7 were distributed and sets 1, 2, 3, 4 and 6 were returned (5 × 20 = 100 headlines). 11 annotators took part, and each headline was rated three times.
 
 #### 6C – Analyze the labeled data
 
-**Script:** `analyze_labeled_data.py`\
+**Script:** `Annotation/analyze_labeled_data.py`\
 **Input:**
 - labeled annotation files in `../Data/Subjective_Ratings/Annotations_taz/Data_Labeled/`
 - `../Data/taz2024full_preprocessed.csv` (Step 2)
@@ -379,6 +380,12 @@ GitHub also shows this citation via *Cite this repository* (see `CITATION.cff`).
 
 ## License
 
-The code is licensed under the terms in [LICENSE](LICENSE).
+The code is licensed under the terms in [LICENSE](LICENSE.txt).
 
 The taz2024full corpus and the MergedConcreteness dataset are subject to their own terms and are not part of this repository.
+
+---
+
+## Contact
+
+Annika Ott – [LinkedIn](https://www.linkedin.com/in/annika-ott-linguist)
