@@ -351,7 +351,7 @@ def inspect_data_loss_during_server_run(feature_scores: pd.DataFrame, tazfull: p
     ax.legend()
 
     plt.tight_layout()
-    plt.savefig('./output/plots/barplot_amount_hls.png')
+    plt.savefig('../Data/output/plots/barplot_amount_hls.png')
     plt.show()
     plt.close()
 
