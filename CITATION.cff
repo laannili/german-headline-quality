@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the master's thesis below."
+title: "Automatic Assessment of Headline Quality"
+type: software
+authors:
+  - family-names: Ott
+    given-names: Annika
+preferred-citation:
+  type: thesis
+  thesis-type: "Master's thesis"
+  title: "Automatic Assessment of Headline Quality – The Contribution of Linguistic Features to the Quality of German News Headlines Within the taz2024full Corpus"
+  authors:
+    - family-names: Ott
+      given-names: Annika
+  institution:
+    name: "Eberhard Karls Universität Tübingen, Seminar für Sprachwissenschaft"
+    city: Tübingen
+    country: DE
+  year: 2026
