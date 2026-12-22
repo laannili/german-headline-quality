@@ -258,7 +258,7 @@ def aggregate_results(annotations_as_dict):
         column_format='l' + 'r' * len(aggregated_labels.columns)
     )
 
-    with open('output/aggregated_labels.tex', 'w') as f:
+    with open('../Data/output/aggregated_labels.tex', 'w') as f:
         f.write(latex_table)
     return aggregated_labels, aggregated_nan
 
@@ -288,7 +288,7 @@ def describe_aggregate_results(aggregated_nan, fk):
         column_format='l' + 'r' * len(concat.columns)
     )
 
-    with open('output/aggregated_summary.tex', 'w') as f:
+    with open('../Data/output/aggregated_summary.tex', 'w') as f:
         f.write(latex_table)
     return desc_labels
 
@@ -339,7 +339,7 @@ def labeled_hls_overview(sample_corpus, aggregated_nan):
         column_format='l' + 'r' * len(df_reordered.columns)
     )
 
-    with open('output/labeled_data_overview.tex', 'w') as f:
+    with open('../Data/output/labeled_data_overview.tex', 'w') as f:
         f.write(latex_table)
 
     return df_reordered
